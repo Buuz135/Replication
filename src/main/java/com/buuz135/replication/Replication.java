@@ -193,7 +193,7 @@ public class Replication extends ModuleController {
                 }
                 var motorTemplate = new ItemStack(ReplicationRegistry.Items.MATTER_BLUEPRINT);
                 var tagC = new CompoundTag();
-                tagC.put("Item", new ItemStack(ReplicationRegistry.Items.REPLICATOR_MOTOR).saveOptional(ReplicationRegistry.registryAccess()));
+                tagC.put("Item", new ItemStack(ReplicationRegistry.Items.REPLICATOR_MOTOR).saveOptional(buildCreativeModeTabContentsEvent.getParameters().holders()));
                 tagC.putDouble("Progress", 1);
                 motorTemplate.set(ReplicationAttachments.BLUEPRINT, tagC);
                 buildCreativeModeTabContentsEvent.accept(motorTemplate);
